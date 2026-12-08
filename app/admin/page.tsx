@@ -280,3 +280,54 @@ export default function AdminDashboard() {
 
             <div className="lg:col-span-2 bg-[#141418] border border-zinc-800 p-5 rounded-xl space-y-3">
               <h2 className="font-bold text-sm text-white">Liste des œuvres ({programs.length})</h2>
+              <div className="divide-y divide-zinc-800 max-h-[550px] overflow-y-auto">
+                {programs.map((p) => (
+                  <div key={p.id} className="py-3 flex items-center justify-between text-xs">
+                    <div>
+                      <div className="font-semibold text-white">{p.title_fr}</div>
+                      <div className="text-zinc-400">{p.type} · {p.origin_country} · {p.duration_text}</div>
+                    </div>
+                    {(!p.synopsis_fr || !p.director) && (
+                      <span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 text-[11px]">Fiche à compléter</span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === "acheteurs" && (
+          <div className="bg-[#141418] border border-zinc-800 p-5 rounded-xl space-y-4">
+            <h2 className="font-bold text-sm text-white">Validation des comptes acheteurs</h2>
+            <div className="divide-y divide-zinc-800">
+              {buyers.map((b) => (
+                <div key={b.id} className="py-3 flex flex-wrap items-center justify-between gap-4 text-xs">
+                  <div>
+                    <div className="font-bold text-white">{b.company_name} — {b.full_name}</div>
+                    <div className="text-zinc-400">{b.job_title} · {b.country} · {b.activity_type}</div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className={`px-2.5 py-1 rounded font-semibold ${b.account_status === "approved" ? "bg-emerald-500/20 text-emerald-400" : "bg-amber-500/20 text-amber-300"}`}>
+                      {b.account_status}
+                    </span>
+                    <button onClick={() => updateBuyerStatus(b.id, "approved")} className="px-3 py-1.5 rounded bg-emerald-600 text-white font-semibold">Valider</button>
+                    <button onClick={() => updateBuyerStatus(b.id, "suspended")} className="px-3 py-1.5 rounded bg-zinc-800 text-zinc-300">Suspendre</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {activeTab === "import" && (
+          <div className="bg-[#141418] border border-zinc-800 p-6 rounded-xl space-y-4 text-xs">
+            <h2 className="font-bold text-base text-white">Importer un fichier Excel (.xlsx) ou CSV</h2>
+            <p className="text-zinc-400">Colonnes reconnues : <strong>Titre, Type, Origine, Genre, Annee, Duree, Version, Realisateur, Synopsis, Droits, Lien</strong>.</p>
+            <input type="file" accept=".xlsx,.xls,.csv" onChange={handleExcelImport} className="block w-full text-zinc-300 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-rose-600 file:text-white file:font-semibold" />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
