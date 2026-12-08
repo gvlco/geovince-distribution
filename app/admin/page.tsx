@@ -279,8 +279,7 @@ export default function AdminDashboard() {
             </form>
 
             <div className="lg:col-span-2 bg-[#141418] border border-zinc-800 p-5 rounded-xl space-y-3">
-              <h2 className="font-bold text-sm text-white">Liste des œuvres ({programs.length})</h2>
-              <div className="divide-y divide-zinc-800 max-h-[550px] overflow-y-auto">
+                            <div className="divide-y divide-zinc-800 max-h-[550px] overflow-y-auto">
                 {programs.map((p) => (
                   <div key={p.id} className="py-3 flex items-center justify-between text-xs">
                     <div>
@@ -331,3 +330,5 @@ export default function AdminDashboard() {
     </div>
   );
 }
+
+
