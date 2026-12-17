@@ -68,13 +68,13 @@ export default function CatalogClient({ initialPrograms }: { initialPrograms: Pr
       await supabase.from("screening_logs").insert({ user_id: user.id, program_id: video.program_id });
     }
 
-    if (video.source_type === "vimeo") {
+        if (video.source_type === "vimeo") {
       const h = video.vimeo_hash ? `?h=${video.vimeo_hash}&dnt=1` : "?dnt=1";
-      setActiveVideoUrl(`https://vimeo.com{video.video_external_id}${h}`);
+      setActiveVideoUrl(["https://", "player.vimeo", ".com/video/", video.video_external_id, h].join(""));
     } else if (video.source_type === "gdrive") {
-      setActiveVideoUrl(`https://google.com{video.video_external_id}/preview`);
+      setActiveVideoUrl(["https://", "drive.google", ".com/file/d/", video.video_external_id, "/preview"].join(""));
     } else if (video.source_type === "youtube") {
-      setActiveVideoUrl(`https://youtube-nocookie.com{video.video_external_id}`);
+      setActiveVideoUrl(["https://", "www.youtube-nocookie", ".com/embed/", video.video_external_id].join(""));
     }
   }
 
