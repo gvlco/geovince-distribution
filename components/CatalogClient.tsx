@@ -274,30 +274,94 @@ export default function CatalogClient({ initialPrograms }: { initialPrograms: Pr
         })}
         </div>
       </main>
-      <section className="border-t border-zinc-800 bg-[#0D0D11] py-12 px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto space-y-8">
+            <section className="border-t border-white/5 bg-[#0A0A0E] py-16 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto space-y-12">
           <div>
-            <h2 className="text-lg font-bold text-white mb-2">Diffuseurs & Plateformes Partenaires</h2>
-            <div className="flex flex-wrap gap-2">
-              {["RTI", "NCI", "Life TV", "C3", "StarTimes", "Sonatel", "Digital Virgo", "Savannah TV", "Maïsha TV", "Alshana CI", "GCTV", "Source Africa TV"].map((p) => (
-                <span key={p} className="px-3 py-1.5 rounded-lg bg-[#141418] border border-zinc-800 text-xs font-semibold text-zinc-200">{p}</span>
+            <div className="text-xs font-bold uppercase tracking-widest text-rose-400 mb-1">Réseau de diffusion</div>
+            <h2 className="font-display text-2xl font-bold text-white mb-6">Diffuseurs & Plateformes Partenaires</h2>
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4">
+              {[
+                { name: "RTI", tag: "Côte d'Ivoire", file: "rti.png", color: "from-orange-500/20 to-emerald-500/20" },
+                { name: "NCI", tag: "Télévision", file: "nci.png", color: "from-rose-500/20 to-purple-500/20" },
+                { name: "LIFE TV", tag: "Côte d'Ivoire", file: "lifetv.png", color: "from-amber-500/20 to-rose-500/20" },
+                { name: "C3", tag: "Chaîne TV", file: "c3.png", color: "from-blue-500/20 to-cyan-500/20" },
+                { name: "STARTIMES", tag: "Bouquet TV", file: "startimes.png", color: "from-orange-500/20 to-red-500/20" },
+                { name: "SONATEL", tag: "Télécom / VOD", file: "sonatel.png", color: "from-orange-500/20 to-amber-500/20" },
+                { name: "DIGITAL VIRGO", tag: "Mobile & VOD", file: "digitalvirgo.png", color: "from-indigo-500/20 to-blue-500/20" },
+                { name: "SAVANNAH TV", tag: "Afrique", file: "savannahtv.png", color: "from-emerald-500/20 to-teal-500/20" },
+                { name: "MAÏSHA TV", tag: "Afrique", file: "maishatv.png", color: "from-rose-500/20 to-pink-500/20" },
+                { name: "ALSHANA CI", tag: "Distribution", file: "alshana.png", color: "from-violet-500/20 to-fuchsia-500/20" },
+                { name: "GCTV", tag: "Télévision", file: "gctv.png", color: "from-cyan-500/20 to-blue-500/20" },
+                { name: "SOURCE AFRICA TV", tag: "Chaîne TV", file: "sourceafrica.png", color: "from-amber-500/20 to-orange-500/20" },
+              ].map((partner) => (
+                <div key={partner.name} className="group bg-[#121218] border border-white/5 hover:border-rose-500/40 rounded-xl p-4 flex flex-col items-center justify-center text-center transition hover:-translate-y-0.5">
+                  <div className={`w-full h-14 rounded-lg bg-gradient-to-br ${partner.color} flex items-center justify-center mb-2.5 px-2 overflow-hidden relative`}>
+                    <img
+                      src={`/logos/${partner.file}`}
+                      alt={partner.name}
+                      onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+                      className="max-h-10 max-w-full object-contain relative z-10"
+                    />
+                    <span className="font-display font-black text-xs tracking-wider text-white/90 uppercase">
+                      {partner.name}
+                    </span>
+                  </div>
+                  <span className="text-[10px] text-zinc-400 uppercase tracking-wider">{partner.tag}</span>
+                </div>
               ))}
             </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-4 border-t border-white/5">
             <div>
-              <h3 className="text-sm font-bold text-white mb-2">Fournisseurs & Producteurs Associés</h3>
-              <div className="flex flex-wrap gap-2">
-                {["Waves Film Production", "Caracol Televisión", "Televisa Internacional", "Prime Entertainment Group", "Pyramide Distribution", "CINAF", "Dobox", "Montparnasse TV", "Yobo Studios", "Agroboss", "Alshana Ltd", "LGIS"].map((s) => (
-                  <span key={s} className="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-xs text-zinc-300">{s}</span>
+              <h3 className="font-display text-base font-bold text-white mb-4">Producteurs & Studios Fournisseurs</h3>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {[
+                  { name: "Waves Film Production", file: "waves.png" },
+                  { name: "Caracol Televisión", file: "caracol.png" },
+                  { name: "Televisa Internacional", file: "televisa.png" },
+                  { name: "Prime Entertainment", file: "prime.png" },
+                  { name: "Pyramide Distribution", file: "pyramide.png" },
+                  { name: "CINAF", file: "cinaf.png" },
+                  { name: "Dobox", file: "dobox.png" },
+                  { name: "Montparnasse TV", file: "montparnasse.png" },
+                  { name: "Yobo Studios", file: "yobo.png" },
+                ].map((s) => (
+                  <div key={s.name} className="bg-[#121218] border border-white/5 rounded-xl p-3 flex items-center justify-center text-center h-16 relative overflow-hidden">
+                    <img
+                      src={`/logos/${s.file}`}
+                      alt={s.name}
+                      onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+                      className="max-h-10 max-w-full object-contain relative z-10"
+                    />
+                    <span className="font-display font-bold text-[11px] text-zinc-200">{s.name}</span>
+                  </div>
                 ))}
               </div>
             </div>
+
             <div>
-              <h3 className="text-sm font-bold text-white mb-2">Marchés & Festivals Professionnels</h3>
-              <div className="flex flex-wrap gap-2">
-                {["FESPACO", "DISCOP Africa", "MIP Africa", "MIPCOM", "NISA", "Clap Ivoire", "FESTILAG", "Festival des Monts Kabyè"].map((f) => (
-                  <span key={f} className="px-2.5 py-1 rounded bg-rose-950/30 border border-rose-500/25 text-xs text-rose-300">{f}</span>
+              <h3 className="font-display text-base font-bold text-white mb-4">Marchés & Festivals Internationaux</h3>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {[
+                  { name: "MIPCOM Cannes", file: "mipcom.png" },
+                  { name: "FESPACO", file: "fespaco.png" },
+                  { name: "DISCOP Africa", file: "discop.png" },
+                  { name: "MIP Africa", file: "mipafrica.png" },
+                  { name: "NISA", file: "nisa.png" },
+                  { name: "Clap Ivoire", file: "clapivoire.png" },
+                  { name: "FESTILAG", file: "festilag.png" },
+                  { name: "Monts Kabyè", file: "kabye.png" },
+                ].map((f) => (
+                  <div key={f.name} className="bg-rose-950/15 border border-rose-500/20 rounded-xl p-3 flex items-center justify-center text-center h-16 relative overflow-hidden">
+                    <img
+                      src={`/logos/${f.file}`}
+                      alt={f.name}
+                      onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+                      className="max-h-10 max-w-full object-contain relative z-10"
+                    />
+                    <span className="font-display font-bold text-[11px] text-rose-200">{f.name}</span>
+                  </div>
                 ))}
               </div>
             </div>
