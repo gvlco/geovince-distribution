@@ -210,39 +210,61 @@ export default function CatalogClient({ initialPrograms }: { initialPrograms: Pr
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
           {filteredPrograms.map((program) => {
             const isSelected = selectionList.some((p) => p.id === program.id);
             return (
-              <div key={program.id} className="group bg-[#141418] border border-zinc-800 hover:border-rose-500/50 rounded-xl overflow-hidden flex flex-col transition">
-                                <div onClick={() => openProgramSheet(program)} className="relative h-56 bg-gradient-to-br from-rose-950/70 via-zinc-900 to-[#09090B] p-4 flex flex-col justify-between cursor-pointer overflow-hidden border-b border-zinc-800/80">
+              <div key={program.id} className="group bg-[#111116] border border-white/5 hover:border-rose-500/40 rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-rose-950/20">
+                <div onClick={() => openProgramSheet(program)} className="relative aspect-[2/3] bg-gradient-to-b from-rose-950/60 via-[#15151C] to-[#09090D] p-3.5 flex flex-col justify-between cursor-pointer overflow-hidden">
                   {program.poster_url && (
-                    <img src={program.poster_url} alt={program.title_fr} className="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:scale-105 transition duration-300" />
+                    <img src={program.poster_url} alt={program.title_fr} className="absolute inset-0 w-full h-full object-cover opacity-75 group-hover:scale-105 transition duration-500" />
                   )}
-                  <div className="relative z-10 flex items-start justify-between gap-2">
-                    <span className="px-2.5 py-1 text-[11px] font-semibold rounded bg-black/75 text-white border border-white/10">{program.type}</span>
-                    {program.is_new && <span className="px-2.5 py-1 text-[11px] font-bold rounded bg-rose-600 text-white shadow">NOUVEAUTÉ</span>}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#09090D] via-black/30 to-black/40" />
+                  <div className="relative z-10 flex items-center justify-between gap-1.5">
+                    <span className="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded-md bg-black/70 backdrop-blur-md text-zinc-200 border border-white/10">
+                      {program.type}
+                    </span>
+                    {program.is_new && (
+                      <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md bg-rose-600 text-white shadow-md">
+                        Nouveau
+                      </span>
+                    )}
                   </div>
-                  <div className="relative z-10 my-auto text-center px-2">
-                    <div className="text-[11px] uppercase tracking-widest text-rose-400 font-bold mb-1 line-clamp-1">{program.genre}</div>
-                    <div className="text-base font-extrabold text-white uppercase tracking-tight line-clamp-2 drop-shadow">{program.title_fr}</div>
-                    <div className="w-9 h-9 rounded-full bg-rose-600/90 group-hover:bg-rose-500 text-white flex items-center justify-center mx-auto mt-2.5 shadow-lg transition">
+                  <div className="relative z-10 my-auto text-center px-1">
+                    {!program.poster_url && (
+                      <>
+                        <div className="text-[10px] uppercase tracking-[0.2em] text-rose-400/90 font-semibold mb-1.5 line-clamp-1">
+                          {program.genre}
+                        </div>
+                        <div className="font-display text-sm sm:text-base font-extrabold text-white uppercase leading-snug line-clamp-3">
+                          {program.title_fr}
+                        </div>
+                      </>
+                    )}
+                    <div className="w-10 h-10 rounded-full bg-rose-600/90 group-hover:bg-rose-500 text-white flex items-center justify-center mx-auto mt-3 opacity-90 group-hover:opacity-100 group-hover:scale-110 transition shadow-lg">
                       <Play className="w-4 h-4 fill-current ml-0.5" />
                     </div>
                   </div>
-                  <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-200 bg-black/75 px-2.5 py-1.5 rounded">
+                  <div className="relative z-10 flex items-center justify-between text-[10px] text-zinc-300 bg-black/65 backdrop-blur-md px-2 py-1 rounded-md border border-white/5">
                     <span className="truncate">{program.origin_country}</span>
-                    <span className="font-semibold text-rose-300 shrink-0 ml-2">{program.french_version || "VF"}</span>
+                    <span className="font-semibold text-rose-300 shrink-0 ml-1.5">{program.french_version || "VF"}</span>
                   </div>
                 </div>
-             <div className="p-4 flex-1 flex flex-col">
-                  <div className="text-xs text-zinc-400 mb-1">{program.genre} · {program.duration_text} {program.release_year ? `· ${program.release_year}` : ""}</div>
-                  <h3 onClick={() => openProgramSheet(program)} className="font-bold text-base text-white group-hover:text-rose-400 transition cursor-pointer mb-2">{program.title_fr}</h3>
-                  <p className="text-xs text-zinc-400 line-clamp-3 mb-4 flex-1">{program.synopsis_fr}</p>
-                  <div className="pt-3 border-t border-zinc-800 flex items-center justify-between gap-2">
-                    <button onClick={() => openProgramSheet(program)} className="text-xs font-semibold text-white hover:text-rose-400 transition">Voir la fiche →</button>
-                    <button onClick={() => toggleSelection(program)} className={`px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1 transition ${isSelected ? "bg-emerald-600/20 text-emerald-400 border border-emerald-500/30" : "bg-zinc-800 hover:bg-zinc-700 text-zinc-200"}`}>
-                      {isSelected ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+                <div className="p-3.5 flex-1 flex flex-col justify-between bg-[#111116]">
+                  <div>
+                    <h3 onClick={() => openProgramSheet(program)} className="font-display font-bold text-xs sm:text-sm text-white group-hover:text-rose-400 transition cursor-pointer line-clamp-1 mb-1">
+                      {program.title_fr}
+                    </h3>
+                    <div className="text-[11px] text-zinc-400 line-clamp-1">
+                      {program.duration_text || program.genre} {program.release_year ? `· ${program.release_year}` : ""}
+                    </div>
+                  </div>
+                  <div className="pt-3 mt-3 border-t border-white/5 flex items-center justify-between gap-2">
+                    <button onClick={() => openProgramSheet(program)} className="text-[11px] font-semibold text-zinc-300 hover:text-rose-400 transition">
+                      Fiche →
+                    </button>
+                    <button onClick={() => toggleSelection(program)} className={`px-2 py-1 rounded-md text-[11px] font-medium flex items-center gap-1 transition ${isSelected ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30" : "bg-white/5 hover:bg-white/10 text-zinc-300"}`}>
+                      {isSelected ? <Check className="w-3 h-3" /> : <Plus className="w-3 h-3" />}
                       <span>{isSelected ? "Ajouté" : "Sélection"}</span>
                     </button>
                   </div>
@@ -251,8 +273,6 @@ export default function CatalogClient({ initialPrograms }: { initialPrograms: Pr
             );
           })}
         </div>
-      </main>
-      <section className="border-t border-zinc-800 bg-[#0D0D11] py-12 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto space-y-8">
           <div>
             <h2 className="text-lg font-bold text-white mb-2">Diffuseurs & Plateformes Partenaires</h2>
