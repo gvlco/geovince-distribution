@@ -235,7 +235,7 @@ export default function CatalogClient({ initialPrograms }: { initialPrograms: Pr
                     <span className="font-semibold text-rose-300 shrink-0 ml-2">{program.french_version || "VF"}</span>
                   </div>
                 </div>
-
+             <div className="p-4 flex-1 flex flex-col">
                   <div className="text-xs text-zinc-400 mb-1">{program.genre} · {program.duration_text} {program.release_year ? `· ${program.release_year}` : ""}</div>
                   <h3 onClick={() => openProgramSheet(program)} className="font-bold text-base text-white group-hover:text-rose-400 transition cursor-pointer mb-2">{program.title_fr}</h3>
                   <p className="text-xs text-zinc-400 line-clamp-3 mb-4 flex-1">{program.synopsis_fr}</p>
