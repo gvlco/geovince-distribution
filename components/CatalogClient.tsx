@@ -25,6 +25,7 @@ export type ProgramRecord = {
   rights_available: string | null;
   awards: string | null;
   license_note: string | null;
+  poster_url?: string | null;
   is_new: boolean;
 };
 
@@ -214,22 +215,27 @@ export default function CatalogClient({ initialPrograms }: { initialPrograms: Pr
             const isSelected = selectionList.some((p) => p.id === program.id);
             return (
               <div key={program.id} className="group bg-[#141418] border border-zinc-800 hover:border-rose-500/50 rounded-xl overflow-hidden flex flex-col transition">
-                <div onClick={() => openProgramSheet(program)} className="relative h-56 bg-gradient-to-br from-zinc-800 via-zinc-900 to-rose-950/40 p-4 flex flex-col justify-between cursor-pointer">
-                  <div className="flex items-start justify-between gap-2">
-                    <span className="px-2.5 py-1 text-[11px] font-semibold rounded bg-black/70 text-white">{program.type}</span>
-                    {program.is_new && <span className="px-2.5 py-1 text-[11px] font-bold rounded bg-rose-600 text-white">NOUVEAUTÉ</span>}
+                                <div onClick={() => openProgramSheet(program)} className="relative h-56 bg-gradient-to-br from-rose-950/70 via-zinc-900 to-[#09090B] p-4 flex flex-col justify-between cursor-pointer overflow-hidden border-b border-zinc-800/80">
+                  {program.poster_url && (
+                    <img src={program.poster_url} alt={program.title_fr} className="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:scale-105 transition duration-300" />
+                  )}
+                  <div className="relative z-10 flex items-start justify-between gap-2">
+                    <span className="px-2.5 py-1 text-[11px] font-semibold rounded bg-black/75 text-white border border-white/10">{program.type}</span>
+                    {program.is_new && <span className="px-2.5 py-1 text-[11px] font-bold rounded bg-rose-600 text-white shadow">NOUVEAUTÉ</span>}
                   </div>
-                  <div className="my-auto text-center">
-                    <div className="w-12 h-12 rounded-full bg-black/60 group-hover:bg-rose-600 text-white flex items-center justify-center mx-auto transition">
-                      <Play className="w-5 h-5 fill-current ml-0.5" />
+                  <div className="relative z-10 my-auto text-center px-2">
+                    <div className="text-[11px] uppercase tracking-widest text-rose-400 font-bold mb-1 line-clamp-1">{program.genre}</div>
+                    <div className="text-base font-extrabold text-white uppercase tracking-tight line-clamp-2 drop-shadow">{program.title_fr}</div>
+                    <div className="w-9 h-9 rounded-full bg-rose-600/90 group-hover:bg-rose-500 text-white flex items-center justify-center mx-auto mt-2.5 shadow-lg transition">
+                      <Play className="w-4 h-4 fill-current ml-0.5" />
                     </div>
                   </div>
-                  <div className="flex items-center justify-between text-[11px] text-zinc-200 bg-black/60 px-2.5 py-1.5 rounded">
-                    <span>{program.origin_country}</span>
-                    <span className="font-semibold text-rose-300">{program.french_version || "VF"}</span>
+                  <div className="relative z-10 flex items-center justify-between text-[11px] text-zinc-200 bg-black/75 px-2.5 py-1.5 rounded">
+                    <span className="truncate">{program.origin_country}</span>
+                    <span className="font-semibold text-rose-300 shrink-0 ml-2">{program.french_version || "VF"}</span>
                   </div>
                 </div>
-                <div className="p-4 flex-1 flex flex-col">
+
                   <div className="text-xs text-zinc-400 mb-1">{program.genre} · {program.duration_text} {program.release_year ? `· ${program.release_year}` : ""}</div>
                   <h3 onClick={() => openProgramSheet(program)} className="font-bold text-base text-white group-hover:text-rose-400 transition cursor-pointer mb-2">{program.title_fr}</h3>
                   <p className="text-xs text-zinc-400 line-clamp-3 mb-4 flex-1">{program.synopsis_fr}</p>
@@ -292,6 +298,14 @@ export default function CatalogClient({ initialPrograms }: { initialPrograms: Pr
             </ul>
           </div>
         </div>
+          <div>
+            <div className="font-bold text-white text-base mb-3">Mentions Légales & Droits</div>
+            <ul className="space-y-2 text-xs text-zinc-400">
+              <li><strong className="text-zinc-200">Raison sociale :</strong> GEOVINCE LIFE CO. (GeoVince Distribution)</li>
+              <li><strong className="text-zinc-200">Siège :</strong> Abidjan, Côte d'Ivoire — 21 BP 572 Abidjan 21</li>
+              <li><strong className="text-zinc-200">Protection des œuvres :</strong> Extraits et screeners réservés strictement aux acheteurs professionnels accrédités (TV, VOD/SVOD, FAST). Toute reproduction ou diffusion sans contrat de licence est interdite.</li>
+            </ul>
+          </div>
       </footer>
 
       {activeProgram && (
