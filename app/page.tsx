@@ -1,7 +1,11 @@
+import { cacheLife } from "next/cache";
 import { supabase } from "../lib/supabase";
 import CatalogClient, { ProgramRecord } from "../components/CatalogClient";
 
-export default async function HomePage() {
+async function getPublishedPrograms(): Promise<ProgramRecord[]> {
+  "use cache";
+  cacheLife("minutes");
+
   const { data: programs, error } = await supabase
     .from("programs")
     .select("*")
@@ -11,7 +15,15 @@ export default async function HomePage() {
 
   if (error) {
     console.error("Erreur Supabase:", error.message);
+    return [];
   }
 
-  return <CatalogClient initialPrograms={(programs as ProgramRecord[]) || []} />;
+  return (programs as ProgramRecord[]) || [];
 }
+
+export default async function HomePage() {
+  const programs = await getPublishedPrograms();
+
+  return <CatalogClient initialPrograms={programs} />;
+}
+
