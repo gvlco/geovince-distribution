@@ -268,11 +268,13 @@ export default function CatalogClient({ initialPrograms }: { initialPrograms: Pr
                       <span>{isSelected ? "Ajouté" : "Sélection"}</span>
                     </button>
                   </div>
-                </div>
+               </div>
               </div>
-            );
-          })}
+          );
+        })}
         </div>
+      </main>
+      <section className="border-t border-zinc-800 bg-[#0D0D11] py-12 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto space-y-8">
           <div>
             <h2 className="text-lg font-bold text-white mb-2">Diffuseurs & Plateformes Partenaires</h2>

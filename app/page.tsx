@@ -10,8 +10,9 @@ async function getPublishedPrograms(): Promise<ProgramRecord[]> {
     .from("programs")
     .select("*")
     .eq("status", "published")
+    .order("release_year", { ascending: false, nullsFirst: false })
     .order("is_new", { ascending: false })
-    .order("created_at", { ascending: false });
+    .order("title_fr", { ascending: true });
 
   if (error) {
     console.error("Erreur Supabase:", error.message);
