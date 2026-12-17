@@ -246,6 +246,36 @@ export default function CatalogClient({ initialPrograms }: { initialPrograms: Pr
           })}
         </div>
       </main>
+      <section className="border-t border-zinc-800 bg-[#0D0D11] py-12 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto space-y-8">
+          <div>
+            <h2 className="text-lg font-bold text-white mb-2">Diffuseurs & Plateformes Partenaires</h2>
+            <div className="flex flex-wrap gap-2">
+              {["RTI", "NCI", "Life TV", "C3", "StarTimes", "Sonatel", "Digital Virgo", "Savannah TV", "Maïsha TV", "Alshana CI", "GCTV", "Source Africa TV"].map((p) => (
+                <span key={p} className="px-3 py-1.5 rounded-lg bg-[#141418] border border-zinc-800 text-xs font-semibold text-zinc-200">{p}</span>
+              ))}
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <h3 className="text-sm font-bold text-white mb-2">Fournisseurs & Producteurs Associés</h3>
+              <div className="flex flex-wrap gap-2">
+                {["Waves Film Production", "Caracol Televisión", "Televisa Internacional", "Prime Entertainment Group", "Pyramide Distribution", "CINAF", "Dobox", "Montparnasse TV", "Yobo Studios", "Agroboss", "Alshana Ltd", "LGIS"].map((s) => (
+                  <span key={s} className="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-xs text-zinc-300">{s}</span>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h3 className="text-sm font-bold text-white mb-2">Marchés & Festivals Professionnels</h3>
+              <div className="flex flex-wrap gap-2">
+                {["FESPACO", "DISCOP Africa", "MIP Africa", "MIPCOM", "NISA", "Clap Ivoire", "FESTILAG", "Festival des Monts Kabyè"].map((f) => (
+                  <span key={f} className="px-2.5 py-1 rounded bg-rose-950/30 border border-rose-500/25 text-xs text-rose-300">{f}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <footer id="apropos" className="bg-[#111115] border-t border-zinc-800 py-12 px-4 sm:px-6 mt-12">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
@@ -258,7 +288,7 @@ export default function CatalogClient({ initialPrograms }: { initialPrograms: Pr
             <ul className="space-y-2 text-xs text-zinc-400">
               <li className="flex items-center gap-2"><MapPin className="w-4 h-4 text-rose-500" /> Abidjan, Côte d'Ivoire · 21 BP 572 Abidjan 21</li>
               <li className="flex items-center gap-2"><Mail className="w-4 h-4 text-rose-500" /> geovincedistribution@gmail.com</li>
-              <li className="flex items-center gap-2"><Phone className="w-4 h-4 text-rose-500" /> +225 07 08 84 59 59 (WhatsApp Pro)</li>
+                         <li className="flex items-center gap-2"><Phone className="w-4 h-4 text-rose-500" /> +225 27 23 25 50 95 / +225 01 51 59 31 23 / +225 07 08 84 59 59</li>
             </ul>
           </div>
         </div>
@@ -279,11 +309,35 @@ export default function CatalogClient({ initialPrograms }: { initialPrograms: Pr
                   <Play className="w-4 h-4 fill-current" /> Lire le screener ({proVideos[0].label})
                 </button>
               ) : (
-                <div className="p-4 text-center space-y-2">
-                  <Lock className="w-8 h-8 text-rose-500 mx-auto" />
-                  <p className="text-xs text-zinc-300">Réservé aux acheteurs accrédités.</p>
-                  <a href="/espace-pro" className="inline-block px-4 py-2 rounded-lg bg-rose-600 text-xs font-semibold text-white">Connexion Espace Pro</a>
+                              <div className="p-5 text-center space-y-3">
+                <Lock className="w-8 h-8 text-rose-500 mx-auto" />
+                <p className="text-xs text-zinc-200 font-medium">
+                  Screener complet réservé aux acheteurs accrédités ou disponible sur demande.
+                </p>
+                <div className="flex flex-wrap justify-center gap-2">
+                  <a
+                    href={`mailto:geovincedistribution@https://gmail.com{encodeURIComponent(activeProgram.title_fr)}`}
+                    className="px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white"
+                  >
+                    Demander le screener
+                  </a>
+                  <a
+                    href="https://wa.me"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white"
+                  >
+                    WhatsApp Pro
+                  </a>
+                  <a
+                    href="/espace-pro"
+                    className="px-3.5 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200"
+                  >
+                    Connexion Espace Pro
+                  </a>
                 </div>
+              </div>
+
               )}
             </div>
             <h3 className="text-xl font-bold text-white">{activeProgram.title_fr}</h3>
